@@ -1,0 +1,373 @@
+OPERATING SYSTEMS
+ASSIGNMENT 1 – CO1
+CSA04 – Operating Systems
+CO1: Apply the concepts of operating system types, structures and system calls to demonstrate their functions in various computing environments – history of operating systems, mainframe, desktop, multiprocessor, distributed, clustered, real-time and handheld systems, OS structure, services, system calls, system programs, system design and implementation, CPU states, memory hierarchy and I/O systems.
+Item
+Details
+Assignment Title
+Evaluate and Justify the Operating-System Design of a Smart Metro Rail Network
+Total Marks
+50
+Nature of Assignment
+Individual
+Duration
+1 Week
+Submission Date
+__________________
+Bloom’s Levels Assessed
+K5 – Evaluate (every task in this assignment is at K5 level)
+
+Mandatory Execution and GitHub Submission
+Every student must individually execute every task in this assignment, including all “Complete the Code” programs.
+Create a GitHub repository named CSA04-<RegisterNumber>-Assignment1 and share it with the course faculty (public, or private with the faculty added as a collaborator).
+Keep one folder for each task (for example: Task01, Task02 … or Q1, Q2 …), containing the source files, shell scripts, configuration files (Dockerfile, YAML), command outputs and screenshots.
+Include a README.md with your name, register number, compiler and version (for example gcc 13), the Linux distribution and version used, the exact gcc command used to compile (for example gcc -std=c11 -Wall -Wextra -pthread), the steps to run each program, and a short note of the result of each task.
+Commit your work progressively – at least one commit for each task. The commit history will be checked; a single upload of all files on the last day will not be accepted.
+Submit the GitHub link below and on the cover page of your report. An assignment submitted without a working GitHub link will not be evaluated.
+GitHub Repository Link: ______________________________________________
+How to Answer the Additional Questions
+Complete the Code: Copy the given code into your repository, replace every TODO with working code without changing the rest of the program, execute it and compare your output (or result) with the expected output.
+Alternative Concept and Complexity Analysis: Describe how the solution would change if the alternative concept were used, with code or pseudocode, and analyse and compare the time complexity and space complexity of both solutions using Big-O notation, supported by your own measurements wherever possible.
+Scenario — Operating Systems for a Smart Metro Rail Network
+A city metro operator is building a new line with 12 stations and 40 trains and is replacing all of its computer systems. The network needs: an on-board train-control unit in every driver’s cabin that must apply the emergency brake within 5 milliseconds of a hazard signal; passenger-information displays on every platform; ticket-vending kiosks with touch screens and card payment; handheld devices carried by station staff; a control-room server that holds the timetable, train positions and fare records and must never stop; a CCTV analytics server that processes video from 600 cameras on many processors; and a data link to the city traffic authority and to two other metro lines.
+The vendor has proposed one general-purpose desktop operating system for every device. The safety engineers are worried that the brake command may be delayed by background activity, the control-room server may restart during updates, and the handhelds’ batteries will not last a 10-hour shift.
+The network may grow:
+1 line (12 stations, 40 trains, 600 cameras) → 3 lines (45 stations, 130 trains, 2,400 cameras) → a city network of 5 interchanging lines sharing one passenger-record system
+
+You are required to evaluate the requirements of every part of the system, judge which type and structure of operating system suits each, examine how programs obtain OS services through system calls, and defend a complete operating-system plan for the metro network.
+Design Challenge: The operator introduces driverless trains and a mobile-phone ticketing app backed by a cloud passenger-analytics service. Re-evaluate your original design and determine whether it should be retained, modified or redesigned.
+TASK 1 – Evaluate the Requirements of Each Computing Environment  |  4 Marks
+Bloom’s Level: K5 – Evaluate
+Evaluate what each part of the metro system needs from its operating system. Discuss:
+Response-time, reliability, throughput, battery and security requirements of the train-control unit, platform displays, ticket kiosks, staff handhelds, control-room server, CCTV analytics server and the inter-line data link
+Which requirements conflict (for example: guaranteed response time and many background services on one machine)
+Which requirements are critical to passenger safety
+How the lessons from the history of operating systems (batch, multiprogramming, time-sharing, personal computers, mobile and distributed systems) apply to each environment
+You are expected to rank the requirements of each environment and justify the ranking.
+Alternative Concept and Complexity Analysis
+If one general-purpose operating system ran on every device, instead of a different type of OS for each environment, what would the solution be? Evaluate the worst-case emergency-brake response time (unbounded scheduling delay versus a guaranteed deadline), the memory needed on each device, and the administration effort.
+Evidence Expected
+A ranked requirement table for every environment with a justification for each ranking.
+TASK 2 – Judge the Type of Operating System for Each Environment  |  3 Marks
+Bloom’s Level: K5 – Evaluate
+Compare the types of operating systems for the metro network. Discuss:
+Mainframe, desktop, multiprocessor, distributed, clustered, real-time (hard and soft), handheld and embedded systems
+Which type best fits the train-control unit, platform displays, ticket kiosks, staff handhelds, control-room server, CCTV analytics server and the inter-line link
+Symmetric versus asymmetric multiprocessing for the CCTV analytics server
+A clustered system with fail-over for the control-room server
+Alternative Concept and Complexity Analysis
+If the control-room server were one large mainframe-class machine instead of a cluster of smaller servers with fail-over, what would the solution be? Evaluate the availability (a single point of failure versus fail-over within seconds), the cost, and how throughput grows with the number of processors (time) and the memory available (space).
+Evidence Expected
+A justified choice of operating-system type for each environment, with the rejected alternatives and reasons.
+TASK 3 – Evaluate Operating-System Structures  |  4 Marks
+Bloom’s Level: K5 – Evaluate
+Evaluate the possible structures of the operating system. Discuss:
+Simple (monolithic), layered, microkernel, modular (loadable kernel modules) and hybrid structures
+The effect of each structure on reliability, performance and ease of updating
+Which structure suits the train-control unit and which suits the control-room server
+How Linux, Windows, Android and a real-time OS such as QNX or FreeRTOS are structured
+Alternative Concept and Complexity Analysis
+If the train-control unit used a monolithic kernel instead of a microkernel, what would the solution be? Evaluate the time cost of a service request (one system call versus message passing between servers), the memory taken by the kernel, and the effect of a faulty device driver on the whole system.
+Evidence Expected
+A comparison of structures against the metro’s requirements, with a defended choice for two environments.
+TASK 4 – Evaluate the Services an Operating System Must Provide  |  4 Marks
+Bloom’s Level: K5 – Evaluate
+Evaluate the services each environment needs. Discuss:
+User interface, program execution, I/O operations, file systems, communication, error detection, resource allocation, accounting, protection and security
+Which services can be removed from the train-control unit to make it smaller and faster
+Which services are essential for the control-room server
+How the OS stops one program on a ticket kiosk from reading the card-payment data handled by another program
+Alternative Concept and Complexity Analysis
+If the ticket kiosks ran a full desktop operating system with every service enabled instead of a reduced embedded OS, what would the solution be? Evaluate the memory and storage used by the extra services (space), the start-up time after a power cut and the number of security updates to be applied (time).
+Evidence Expected
+A service table for each environment with justified inclusions and exclusions.
+TASK 5 – Examine System Calls  |  4 Marks
+Bloom’s Level: K5 – Evaluate
+Examine how a program obtains OS services. Discuss:
+The categories of system calls (process control, file management, device management, information maintenance, communication, protection)
+What happens step by step when a program calls read(): library wrapper, trap, mode switch, kernel work, return
+How parameters are passed to the kernel (registers, a block in memory, the stack)
+How strace shows the system calls made by a program
+Complete the Code
+Complete TODO 1 below using only the read() system call, and execute the program on Linux. The program counts the lines and bytes of a train-event log.
+#define _POSIX_C_SOURCE 200809L
+#include <stdio.h>
+#include <string.h>
+#include <fcntl.h>
+#include <unistd.h>
+ 
+/* Count the lines and bytes of a file using only the read() system call.
+   Returns the number of read() calls made (including the last call, which
+   returns 0), or -1 if the file cannot be opened. */
+long count_file(const char *path, long *lines, long *bytes)
+{
+    char buf[64];
+    int fd = open(path, O_RDONLY);
+    if (fd < 0) return -1;
+    long calls = 0;
+    ssize_t n;
+    *lines = 0;
+    *bytes = 0;
+    // TODO 1: Loop: read up to sizeof buf bytes into buf and count every read()
+    // call in calls; stop when read returns 0 (end of file) or -1; for the n
+    // bytes just read add n to *bytes and add 1 to *lines for every '\n'
+    close(fd);
+    return calls;
+}
+ 
+int main(void)
+{
+    const char *text = "train 12 arrived\nplatform 2 clear\ndoors closed\n"
+                       "signal green\nno fault\n";
+    int fd = open("events.log", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    if (fd < 0) return 1;
+    if (write(fd, text, strlen(text)) < 0) return 1;
+    close(fd);
+    long lines, bytes;
+    long calls = count_file("events.log", &lines, &bytes);
+    printf("lines %ld, bytes %ld, read() calls %ld\n", lines, bytes, calls);
+    unlink("events.log");
+    return 0;
+}
+
+Expected output:
+lines 5, bytes 69, read() calls 3
+
+Run the program under strace -c and under strace -e trace=read,write,openat, and compare the number of read() calls reported with the program’s output. Change the buffer from 64 bytes to 8 bytes and to 4096 bytes and explain how the number of read() calls changes.
+Alternative Concept and Complexity Analysis
+If the program used the C library functions fopen and fgets instead of open and read directly, what would the solution be? Evaluate the number of system calls for a file of n bytes (about n / 4096 with library buffering versus n / b for a buffer of b bytes) and the extra buffer space used by the library.
+Evidence Expected
+A step-by-step explanation of a system call with strace evidence from a real program.
+TASK 6 – Evaluate Process Control System Calls  |  4 Marks
+Bloom’s Level: K5 – Evaluate
+Evaluate how the control-room command shell starts and manages programs. Discuss:
+What fork(), exec(), wait() and exit() each do
+How a shell runs a command and how it obtains the command’s exit status
+What a zombie and an orphan process are, and how the OS deals with them
+Why fork() followed by exec() is used instead of a single “create process” call
+Complete the Code
+Complete TODO 1 below using waitpid() and the status macros, and execute the program on Linux.
+#define _POSIX_C_SOURCE 200809L
+#include <stdio.h>
+#include <stdlib.h>
+#include <signal.h>
+#include <unistd.h>
+#include <sys/wait.h>
+ 
+/* Run one job in a child process. mode 0: the program "true"; mode 1: a shell
+   that exits with status 7; mode 2: a child that is killed by a signal. */
+static void run_job(const char *label, int mode)
+{
+    fflush(stdout);
+    pid_t pid = fork();
+    if (pid < 0) { perror("fork"); exit(1); }
+    if (pid == 0) {
+        if (mode == 0) execlp("true", "true", (char *)NULL);
+        if (mode == 1) execlp("sh", "sh", "-c", "exit 7", (char *)NULL);
+        if (mode == 2) raise(SIGKILL);
+        _exit(127);                  /* reached only if exec failed */
+    }
+    int status = 0;
+    // TODO 1: Wait for this child with waitpid(). If it ended normally
+    // (WIFEXITED) print "job <label>: exited with status N" using WEXITSTATUS;
+    // if a signal killed it (WIFSIGNALED) print "job <label>: killed by signal N"
+    // using WTERMSIG
+}
+ 
+int main(void)
+{
+    run_job("A", 0);
+    run_job("B", 1);
+    run_job("C", 2);
+    return 0;
+}
+
+Expected output:
+job A: exited with status 0
+job B: exited with status 7
+job C: killed by signal 9
+
+Explain why fflush(stdout) is called before fork(). Then remove the waitpid() call, run the program with a sleep(30) added at the end of main(), and use ps -o pid,ppid,stat,cmd from a second terminal to show the zombie processes. Explain what a zombie holds and who removes it.
+Alternative Concept and Complexity Analysis
+If commands were run with posix_spawn() or with threads instead of fork() followed by exec(), what would the solution be? Evaluate the time to start 1,000 commands, the memory copied or shared (copy-on-write), and the isolation between commands.
+Evidence Expected
+A working program, a process diagram for each job and a reasoned evaluation.
+TASK 7 – Evaluate System Programs, System Design and Implementation  |  4 Marks
+Bloom’s Level: K5 – Evaluate
+Evaluate how the operating system is designed, built and started. Discuss:
+The categories of system programs (file management, status information, file modification, programming-language support, program loading, communications, background services)
+The difference between policy and mechanism, with one example from CPU scheduling and one from memory protection
+The choice of implementation language (assembly, C, C++, Rust) for the train-control OS and for the control-room OS
+The boot sequence from power-on (firmware, boot loader, kernel, first process) and how a loadable kernel module changes a running kernel
+Alternative Concept and Complexity Analysis
+If the kernel of the train-control unit were written entirely in assembly language instead of C, what would the solution be? Evaluate the speed (time), the size of the code (space), the portability to a new processor, and the effort of finding and fixing faults.
+Evidence Expected
+A reasoned evaluation of design choices, with the boot sequence drawn as a diagram and checked on a real Linux machine (for example with dmesg and systemd-analyze).
+TASK 8 – Evaluate CPU States and Protection  |  3 Marks
+Bloom’s Level: K5 – Evaluate
+Evaluate how the hardware protects the metro system. Discuss:
+User mode and kernel mode, privileged instructions and the mode bit
+Interrupts, traps and the timer interrupt
+What would happen to the train-control unit if any program could disable interrupts or halt the processor
+How base and limit registers (or paging hardware) stop one program from reading another program’s memory
+Alternative Concept and Complexity Analysis
+If the brake-sensor input were read by polling (checking the sensor in a loop every 5 ms) instead of by an interrupt, what would the solution be? Evaluate the worst-case delay before a hazard is noticed (the polling interval versus an interrupt latency of about 20 microseconds) and the CPU time and power wasted by polling.
+Evidence Expected
+A reasoned explanation of CPU modes, interrupts and protection, applied to the train-control unit.
+TASK 9 – Evaluate the Memory Hierarchy and I/O Systems  |  4 Marks
+Bloom’s Level: K5 – Evaluate
+Evaluate how data moves between storage levels and devices. Discuss:
+The levels of the memory hierarchy (registers, cache, main memory, SSD, hard disk, network storage) with typical access times and sizes
+Where timetable data, CCTV recordings, smart-card transactions and brake-sensor readings should be kept
+Programmed I/O, interrupt-driven I/O and DMA, and which suits the CCTV recorder
+The effect of caching on the speed of timetable look-ups
+Complete the Code
+Complete TODO 1 below and execute the program. It computes the average access time of a three-level hierarchy (cache, main memory, SSD) for three look-up workloads.
+#include <stdio.h>
+ 
+/* Average access time (ns) of a three-level hierarchy: a cache hit costs t1;
+   a cache miss goes to main memory, which hits with probability h2 and costs
+   t2; a memory miss goes to the SSD and costs t3. */
+double avg_access(double h1, double t1, double h2, double t2, double t3)
+{
+    // TODO 1: Return h1*t1 + (1-h1) * (h2*t2 + (1-h2)*t3)
+}
+ 
+int main(void)
+{
+    /* cache hit ratio, cache time, memory hit ratio, memory time, SSD time */
+    double cfg[3][5] = {
+        {0.90, 1, 0.990,  100, 100000},
+        {0.98, 1, 0.999,  100, 100000},
+        {0.99, 1, 0.9999, 100, 100000}
+    };
+    const char *name[3] = {"A", "B", "C"};
+    for (int i = 0; i < 3; i++)
+        printf("case %s: cache %.1f%%, memory %.2f%% -> %.3f ns\n", name[i],
+               cfg[i][0] * 100, cfg[i][2] * 100,
+               avg_access(cfg[i][0], cfg[i][1], cfg[i][2], cfg[i][3], cfg[i][4]));
+    return 0;
+}
+
+Expected output:
+case A: cache 90.0%, memory 99.00% -> 110.800 ns
+case B: cache 98.0%, memory 99.90% -> 4.978 ns
+case C: cache 99.0%, memory 99.99% -> 2.090 ns
+
+Explain which level contributes most to the average time in case A and what improvement of the hit ratio is worth more: raising the cache hit ratio by 1% or the memory hit ratio by 0.1%. Support your answer with the program.
+Alternative Concept and Complexity Analysis
+If a CCTV recorder copied a 2 GB recording from the camera buffer to disk with interrupt-driven I/O (one interrupt per 4-byte word) instead of DMA, what would the solution be? Evaluate the number of interrupts and the CPU time (take 2 microseconds per interrupt), and the memory buffers needed in each method.
+Evidence Expected
+A justified data-placement plan and I/O method for each device, using typical access times.
+TASK 10 – Measure and Compare  |  4 Marks
+Bloom’s Level: K5 – Evaluate
+Measure the behaviour of your programs on a Linux system. Discuss:
+The number of system calls made by your line-counting program for different buffer sizes and file sizes (strace -c)
+The time spent in user mode and in kernel mode (the time command) for a loop that calls getpid() 1,000,000 times and for a loop that calls an ordinary function 1,000,000 times
+The time to create 1,000 processes with fork() and wait for them
+How the measurements support or contradict your earlier judgements
+Alternative Concept and Complexity Analysis
+If getpid() were answered from user space through the vDSO instead of a real system call, what would the result be? Evaluate the time per call, the number of switches into kernel mode, and which other calls (for example time-of-day calls) can use the same technique and which cannot.
+Evidence Expected
+Measured results in tables, compared with expectations, with explained differences.
+TASK 11 – Recommend and Defend the Operating-System Plan  |  4 Marks
+Bloom’s Level: K5 – Evaluate
+Recommend the complete operating-system plan for the metro network. Discuss:
+The type and structure of operating system for each environment
+The services, protection and I/O methods each will use
+The limitations and risks of your plan
+Whether the plan remains suitable for the city network of five lines
+Your recommendation must be based on evidence from your own analysis and measurements.
+Alternative Concept and Complexity Analysis
+If every embedded device (train unit, displays, kiosks) ran the same real-time OS family with different configurations, instead of a different OS for each environment, what would the solution be? Evaluate the administration effort for 130 trains, the memory used on the smallest device, and the effect of one faulty update on the whole network.
+Evidence Expected
+A technically justified plan supported by analysis and measurements.
+DAY-4 DESIGN CHALLENGE
+TASK 12 – Re-evaluate and Adapt the Design  |  8 Marks
+Bloom’s Level: K5 – Evaluate
+Changed Requirement
+The operator introduces driverless trains, in which the on-board computer drives the train and talks to the control room over a radio link, and a mobile-phone ticketing app whose passenger data and analytics are moved to a public cloud service shared with the partner metro lines.
+Re-evaluate your original design. You may RETAIN → MODIFY → or REDESIGN your original solution.
+A. Impact Analysis – 2 Marks
+Identify which operating-system types, services and protection mechanisms are affected.
+Evidence Expected
+A clear analysis of how the changed requirements affect the original design.
+B. Evaluation of the Original Design – 2 Marks
+Evaluate whether your plan can support driverless operation and cloud-hosted passenger data, considering response time, reliability and security.
+Evidence Expected
+A technically supported evaluation of the original design.
+C. Adaptation or Redesign – 2 Marks
+Describe the revised plan (for example: a certified real-time OS with partitioning on the driverless train, a hypervisor separating safety and infotainment functions, a distributed system for shared passenger records).
+Evidence Expected
+An appropriate design response.
+D. Evidence-Based Defence – 2 Marks
+Defend your decision using evidence and the trade-offs involved.
+Evidence Expected
+A well-supported final decision integrating evidence and the changed requirements.
+MARK DISTRIBUTION
+Task
+Assessed Area
+Bloom’s Level
+Marks
+Task 1 – Requirements of each environment
+Requirements
+K5 – Evaluate
+4
+Task 2 – Types of operating systems
+OS types
+K5 – Evaluate
+3
+Task 3 – Operating-system structures
+Structures
+K5 – Evaluate
+4
+Task 4 – Operating-system services
+Services
+K5 – Evaluate
+4
+Task 5 – System calls
+System calls
+K5 – Evaluate
+4
+Task 6 – Process control system calls
+Process control
+K5 – Evaluate
+4
+Task 7 – System programs, design and implementation
+OS design
+K5 – Evaluate
+4
+Task 8 – CPU states and protection
+Hardware support
+K5 – Evaluate
+3
+Task 9 – Memory hierarchy and I/O
+Hardware support
+K5 – Evaluate
+4
+Task 10 – Measurement and comparison
+Measurement
+K5 – Evaluate
+4
+Task 11 – Final recommendation
+Recommendation
+K5 – Evaluate
+4
+Subtotal
+
+
+42
+Task 12 – Day-4 Design Challenge
+Re-evaluation
+K5 – Evaluate
+8
+TOTAL
+
+
+50
+
+Submission Requirements
+GitHub repository link (mandatory) containing the executed code for every task, including every completed “Complete the Code” program, script and configuration file, with input files, output screenshots and a README.md.
+Your assignment report containing the required evidence for Tasks 1–12, including requirement tables, diagrams, strace and time outputs, measurements and complexity analyses.
+Assessment Verification
+Students may be asked to explain, execute or modify any part of their design, code, calculations or results during a brief verification discussion/viva. The student should be able to explain and defend the work submitted as their own.
