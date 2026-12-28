@@ -1,0 +1,11 @@
+Compiler: clang version 23.1.1 (https://github.com/llvm/llvm-project.git 6dfe1677ab8dffbc6ec13d53a1e0215d75147689)
+Platform: Windows compatibility run; this is not Linux or strace evidence.
+
+Buffer 8 output:
+lines 5, bytes 69, read() calls 11
+
+Buffer 64 output:
+lines 5, bytes 69, read() calls 3
+
+Buffer 4096 output:
+lines 5, bytes 69, read() calls 2
