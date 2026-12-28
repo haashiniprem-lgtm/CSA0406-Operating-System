@@ -3,30 +3,37 @@
 Student: Hitesh C  
 Register number: 192524005
 
-## Assignment and interpretation
+## Assignment
 
-This package addresses the complete 12-task, 50-mark brief **“Evaluate and Justify the Operating-System Design of a Smart Metro Rail Network.”**
+This folder contains the 12-task solution for **Evaluate and Justify the Operating-System Design of a Smart Metro Rail Network**.
+
+## Contents
+
+- Task01 through Task12 contain the task analyses.
+- Task05, Task06, Task07, Task09, and Task10 also contain their source files and available execution/evidence notes.
+- [Consolidated report (Word)](Report/CO1_Assignment_1_Report.docx)
+- [Consolidated report (PDF)](Report/CO1_Assignment_1_Report.pdf)
+- Assignment_Instructions.txt and References.md preserve the brief and source list.
 
 ## Build and execution
 
-Portable C examples can be compiled with GCC using:
+Run these on Linux with GCC:
 
 ```sh
-gcc -std=c11 -Wall -Wextra -pedantic Task05/Source_Code/line_count.c -o line_count
-gcc -std=c11 -Wall -Wextra -pedantic Task06/Source_Code/process_wait.c -o process_wait
-gcc -std=c11 -Wall -Wextra -pedantic Task09/Source_Code/average_access.c -o average_access
+gcc -std=c11 -Wall -Wextra -pedantic Task05/line_count.c -o line_count
+gcc -std=c11 -Wall -Wextra -pedantic Task06/process_wait.c -o process_wait
+gcc -std=c11 -Wall -Wextra -pedantic Task09/average_access.c -o average_access
+./line_count
+./process_wait
+./average_access
 ```
 
-Run `./line_count`, `./process_wait`, and `./average_access` on Linux. For Task 10, use `sh Task10/Source_Code/run_linux_measurements.sh` on Linux with GCC, strace, and `/usr/bin/time` installed. Task 7 evidence can be collected with `sh Task07/Source_Code/boot_evidence.sh`.
+Task10 measurement command: `sh Task10/run_linux_measurements.sh` (requires GCC, strace, and /usr/bin/time). Task07 collection script: `sh Task07/boot_evidence.sh`.
 
-## Linux evidence status
+## Evidence status
 
-This preparation environment is Windows and has no WSL distribution, `strace`, or Linux `/usr/bin/time`. Linux-only traces, `ps` zombie evidence, `dmesg`, `systemd-analyze`, and Task 10 benchmark timings are therefore marked **not captured**. Calculated read-call counts and the Task 9 formula output are distinguished from Linux measurements. No Linux screenshots or timings have been invented. Run the commands on a Linux machine and add genuine captures before final submission.
+The preparation environment is Windows and has no WSL/Linux distribution, strace, or Linux /usr/bin/time. Linux-only traces, process/zombie captures, dmesg, systemd-analyze, and Task10 Linux benchmark timings are marked as not captured. The included native Windows compatibility runs are identified as such; they are not Linux execution evidence. No Linux output screenshots or timing values have been fabricated. Run the Linux scripts and add genuine screenshots/logs before final submission.
 
-## Repository requirement
+## Repository location
 
-The assignment brief requests an individual repository named `CSA04-192524005-Assignment1`. This package is being organized under `ASSIGNMENTS/ASSIGNMENT 1` in the repository selected for this submission.
-
-## Task folders
-
-`Task01` through `Task12` each contain an answer. Tasks 5, 6, 7, 9, and 10 include executable source or a Linux evidence script. `Report/` contains the consolidated report in Word and PDF. `References.md` lists the operating-system documentation used.
+The brief names a dedicated repository CSA04-192524005-Assignment1. This submission is placed under ASSIGNMENTS/ASSIGNMENT 1 in the repository selected for this work.
